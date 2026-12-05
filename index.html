@@ -1,10 +1,9 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PMJ Transporter</title>
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#0f5c4d"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PMJ">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#000080"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PMJ">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 :root{--toll:#2f6db5;--lab:#8a4fbf;--ext:#c98a12;--hal:#c2477a;--bg:#f3f1ec;--card:#fff;--ink:#1d2320;--mut:#6b736e;--acc:#0f5c4d;--warn:#b4412a;--ln:#dcd8cf}
-@media(prefers-color-scheme:dark){:root{--bg:#161a18;--card:#202623;--ink:#ecefed;--mut:#9aa39e;--acc:#4fc2a8;--warn:#ef8a73;--ln:#333b37}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.4 system-ui,"Noto Sans Devanagari",sans-serif;padding-bottom:70px}
 header{display:flex;justify-content:space-between;align-items:center;padding:12px 14px;background:var(--acc);color:#fff;position:sticky;top:0;z-index:5}
 header b{font-size:18px}select,input,button,textarea{font:inherit;color:inherit}
@@ -21,6 +20,178 @@ nav button{flex:1;background:none;color:var(--mut);border-radius:0;padding:14px 
 .row{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--ln)}.row:last-child{border:0}
 .p{color:var(--acc)}.l{color:var(--warn)}.del{opacity:.5;text-decoration:line-through}.hint{background:var(--bg);padding:8px;border-radius:8px;font-size:14px;margin-top:8px}
 .tb{width:100%;border-collapse:collapse;font-size:13px;margin-top:6px}.tb th{color:var(--mut);font-weight:600;text-align:right;padding:6px 4px;border-bottom:2px solid var(--ln);white-space:nowrap}.tb td{text-align:right;padding:7px 4px;border-bottom:1px solid var(--ln);white-space:nowrap}.tb th:first-child,.tb td:first-child{text-align:left}button.on2{background:var(--acc);color:#fff}.hint.warn{color:var(--warn)}.ch{display:inline-block;padding:2px 8px;border-radius:10px;font-size:12px;margin:3px 4px 0 0;color:#fff;white-space:nowrap}.ch.t{background:var(--toll)}.ch.lb{background:var(--lab)}.ch.e{background:var(--ext)}.ch.h{background:var(--hal)}.ch.r{background:none;color:var(--ink);border:1px solid var(--ln);font-weight:700}.sb{display:flex;height:12px;border-radius:6px;overflow:hidden;margin:8px 0;background:var(--ln)}.ct{color:var(--toll)!important}.cl{color:var(--lab)!important}.ce{color:var(--ext)!important}.cH{color:var(--hal)!important}input.bt{border-left:5px solid var(--toll)}input.bl{border-left:5px solid var(--lab)}input.be{border-left:5px solid var(--ext)}input.bh{border-left:5px solid var(--hal)}.bar{height:10px;background:var(--acc);border-radius:5px}.mut{color:var(--mut);font-size:13px}.hide{display:none}
+:root{--face:#c0c0c0;--hi:#fff;--lt:#dfdfdf;--sh:#808080;--dk:#0a0a0a;--navy:#000080;--desk:#008080}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{background:var(--desk);font:13px Tahoma,"MS Sans Serif",Verdana,Arial,sans-serif;color:#000;-webkit-text-size-adjust:100%}
+body.wait,body.wait *{cursor:progress!important}
+.win{background:var(--face);box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--lt),inset -2px -2px var(--sh),inset 2px 2px var(--hi);padding:3px}
+.title{background:linear-gradient(90deg,var(--navy),#1084d0);color:#fff;font-weight:bold;padding:3px 3px 3px 5px;display:flex;align-items:center;gap:6px;user-select:none}
+.title .t{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.title .ico{width:16px;height:16px;flex:none}
+.btn{background:var(--face);border:none;color:#000;font:inherit;padding:4px 12px;min-width:72px;min-height:24px;box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh),inset 2px 2px var(--lt);cursor:pointer;touch-action:manipulation}
+.btn:active:not(:disabled){box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--dk),inset -2px -2px var(--lt),inset 2px 2px var(--sh);padding:5px 11px 3px 13px}
+.btn:focus-visible{outline:1px dotted #000;outline-offset:-5px}
+.btn:disabled{color:var(--sh);text-shadow:1px 1px var(--hi);cursor:default}
+.btn.def{box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--dk),inset -2px -2px var(--dk),inset 2px 2px var(--hi),inset -3px -3px var(--sh),inset 3px 3px var(--lt)}
+.btn.sm{min-width:0;padding:2px 8px;min-height:22px}
+.btn.tbtn{width:20px;height:18px;padding:0;min-width:0;min-height:0;font:bold 11px/1 Tahoma,sans-serif;display:inline-flex;align-items:center;justify-content:center}
+input,select,textarea{font:inherit;background:#fff;border:none;padding:3px 4px;min-height:22px;box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px var(--lt),inset 2px 2px var(--dk);border-radius:0;color:#000;max-width:100%}
+input[readonly]{background:var(--face)}
+input:focus,select:focus,textarea:focus{outline:1px dotted #000;outline-offset:-4px}
+textarea{resize:vertical;min-height:44px}
+.dlg textarea{width:100%}
+fieldset{border:none;box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px var(--sh),inset 2px 2px var(--hi);padding:12px 10px 10px;margin:10px 0 0;min-width:0}
+legend{padding:0 4px;background:var(--face)}
+label{user-select:none}
+.app{max-width:1220px;margin:12px auto;display:flex;flex-direction:column;min-height:calc(100vh - 24px)}
+.body{flex:1;padding:6px;display:flex;flex-direction:column;min-height:0}
+.toolbar{display:flex;flex-wrap:wrap;gap:4px;align-items:center;padding:3px 2px 6px;border-bottom:1px solid var(--sh);box-shadow:0 1px var(--hi);margin-bottom:6px}
+.toolbar .sep{width:2px;align-self:stretch;border-left:1px solid var(--sh);border-right:1px solid var(--hi);margin:0 4px}
+.toolbar label{display:flex;align-items:center;gap:4px}
+.tabs{display:flex;padding-left:2px;position:relative;z-index:1;overflow-x:auto;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{background:var(--face);border:none;font:inherit;padding:4px 12px 3px;margin-top:2px;box-shadow:inset 1px 1px var(--hi),inset -1px 0 var(--dk),inset -2px 0 var(--sh),inset 2px 2px var(--lt);cursor:pointer;color:#000;white-space:nowrap;flex:none}
+.tab.on{margin-top:0;padding:5px 14px;margin-bottom:-2px;position:relative;z-index:2;font-weight:bold}
+.panel{background:var(--face);box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh),inset 2px 2px var(--lt);padding:10px;flex:1;min-height:0;overflow:auto}
+.status{display:flex;gap:2px;margin-top:3px}
+.status>div{box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh);padding:2px 6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.status .grow{flex:1}
+.grid{display:grid;grid-template-columns:140px 1fr;gap:6px 10px;align-items:center}
+.grid>label{text-align:right}
+.grid .full{grid-column:1/-1}
+.grid>select,.grid>textarea,.grid>input:not([type=date]):not([type=checkbox]){width:100%;max-width:460px}
+.row{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.muted{color:#404040}
+.hint{color:#404040;font-size:12px}
+.sunken{background:#fff;box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px var(--lt),inset 2px 2px var(--dk);padding:2px}
+.lvwrap{background:#fff;box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px var(--lt),inset 2px 2px var(--dk);padding:2px;overflow:auto;max-height:62vh;-webkit-overflow-scrolling:touch}
+table.lv{border-collapse:collapse;width:100%;background:#fff}
+table.lv th{position:sticky;top:0;background:var(--face);font-weight:normal;text-align:left;padding:2px 6px;white-space:nowrap;box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh);cursor:pointer;user-select:none;z-index:1}
+table.lv th.num,table.lv td.num{text-align:right}
+table.lv td{padding:3px 6px;white-space:nowrap;border-bottom:1px dotted #d8d8d8;max-width:260px;overflow:hidden;text-overflow:ellipsis}
+table.lv tbody tr{cursor:default}
+table.lv tbody tr:hover{background:#e8e8ff}
+table.lv tbody tr.sel,table.lv tbody tr.sel:hover{background:var(--navy);color:#fff}
+table.lv tbody tr.sel .st{color:#fff!important}
+table.lv tfoot td{font-weight:bold;background:#f0f0f0;border-top:1px solid var(--sh)}
+table.lv td.empty{text-align:center;color:var(--sh);padding:14px}
+.st{font-weight:bold}
+.st-Pending{color:#8a6d00}.st-Approved{color:#006400}.st-Rejected{color:#b00000}.st-Query{color:#7a007a}.st-Paid{color:#00008b}.st-Withdrawn{color:#707070}.st-OwnerReview{color:#c05000}
+.flag{display:inline-block;background:#ffff80;border:1px solid #000;font-size:11px;padding:0 3px;margin-right:3px;color:#000}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:8px}
+.kpi{margin:0}
+.kpi.click{cursor:pointer}
+.kpi.click:hover{background:#d0d0d0}
+.kpi .v{font-size:20px;font-weight:bold;font-family:"Courier New",monospace;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kpi .s{font-size:12px;color:#404040}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.bar{height:12px;min-width:0;background:repeating-linear-gradient(90deg,var(--navy) 0 7px,transparent 7px 9px)}
+.barbox{width:140px;padding:2px;box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh);background:#fff}
+.chart{display:flex;align-items:flex-end;gap:10px;height:160px;padding:8px 8px 0;border-bottom:1px solid #000}
+.chart .c{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;min-width:0}
+.chart .c .b{width:70%;max-width:48px;background:repeating-linear-gradient(0deg,var(--navy) 0 7px,#1084d0 7px 9px);border:1px solid #000;border-bottom:none}
+.chart .c .lbl{font-size:11px;white-space:nowrap}
+.chartx{display:flex;gap:10px;padding:2px 8px 0}
+.chartx div{flex:1;text-align:center;font-size:11px;white-space:nowrap;overflow:hidden}
+.files{display:flex;flex-direction:column;gap:3px;margin-top:4px}
+.files .f{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px}
+.thumbs a{display:flex;flex-direction:column;align-items:center;gap:2px;color:#00f;font-size:12px}
+.thumbs img{max-width:150px;max-height:150px;border:1px solid #000;background:#fff}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.25);display:flex;align-items:center;justify-content:center;z-index:50;padding:10px}
+.dlg{width:100%;max-width:520px;max-height:94vh;display:flex;flex-direction:column}
+.dlg.wide{max-width:720px}
+.dlg .dbody{padding:12px;overflow:auto;-webkit-overflow-scrolling:touch}
+.dlg .dbtns{display:flex;gap:6px;justify-content:flex-end;padding:8px 10px 6px;flex-wrap:wrap}
+.msg{display:flex;gap:12px;align-items:flex-start}
+.msg .mi{flex:none;width:32px;height:32px}
+.kv{display:grid;grid-template-columns:130px 1fr;gap:3px 10px}
+.kv div:nth-child(odd){color:#404040}
+.kv div:nth-child(even){word-break:break-word}
+.hidden{display:none!important}
+.login{max-width:400px;margin:10vh auto 0}
+.banner{display:flex;gap:10px;align-items:center;background:var(--navy);color:#fff;padding:10px 12px;margin:-12px -12px 12px}
+.banner b{font-size:16px}
+.chk{width:16px;height:16px;min-height:0;padding:0;margin:0;vertical-align:middle}
+.warnbox{background:#ffffe1;border:1px solid #000;padding:6px 8px;margin-bottom:8px;display:flex;gap:8px;align-items:flex-start}
+.tip{position:fixed;z-index:200;background:#ffffe1;color:#000;border:1px solid #000;font:12px Tahoma,sans-serif;padding:3px 6px;max-width:280px;box-shadow:2px 2px 0 rgba(0,0,0,.35);pointer-events:none;white-space:pre-line}
+.lockscreen{position:fixed;inset:0;background:var(--desk);z-index:300;display:flex;align-items:center;justify-content:center;padding:10px}
+@media (max-width:720px){
+  .app{margin:0;min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+  body{font-size:14px}
+  input,select,textarea{font-size:16px}
+  .grid{grid-template-columns:1fr}
+  .grid>label{text-align:left;margin-bottom:-4px}
+  .cols{grid-template-columns:1fr}
+  .kv{grid-template-columns:105px 1fr}
+  .tab{padding:7px 10px 6px}
+  .lvwrap{max-height:none}
+  .barbox{width:70px}
+  .mh{display:none}
+  table.lv td,table.lv th{padding:4px 5px;max-width:170px}
+  .btn{min-height:32px}
+  .btn.sm{min-height:30px;padding:2px 10px}
+  .toolbar label{flex:1 1 140px}
+  .toolbar label select,.toolbar input[type=search]{flex:1;min-width:0}
+  .toolbar input[type=search]{flex:1 1 100%}
+  .overlay{padding:0;align-items:stretch}
+  .dlg,.dlg.wide{max-width:none;max-height:none;height:100%}
+  .dlg .dbody{flex:1}
+  .dlg .dbtns .btn{flex:1 1 40%}
+  .kpi .v{font-size:18px}
+  .login{margin:0;max-width:none;min-height:100vh}
+  .status #stSync{display:none}
+}
+
+/* ===== Windows look for the Fixed vehicle screens (same markup, new style) ===== */
+:root{--toll:#1f4fa0;--lab:#6a2f9f;--ext:#9a6400;--hal:#a0285a;--bg:#fff;--card:#c0c0c0;--ink:#000;--mut:#404040;--acc:#000080;--warn:#b00000;--ln:#808080}
+body{font:14px Tahoma,"MS Sans Serif","Noto Sans Devanagari",Verdana,sans-serif;padding-bottom:64px;color:#000}
+header{background:linear-gradient(90deg,var(--navy),#1084d0);color:#fff;padding:4px 6px 4px 8px;box-shadow:inset 0 -1px #000;border-radius:0}
+header b{font-size:14px}
+header select{width:auto;padding:1px 4px;min-height:22px;color:#000;background:#fff}
+header button.s{color:#000!important;border:none!important;background:var(--face)!important}
+#v{max-width:1100px;margin:0 auto}
+.card{background:var(--face);border:none;border-radius:0;margin:8px;padding:10px;box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--lt),inset -2px -2px var(--sh),inset 2px 2px var(--hi)}
+button{background:var(--face);color:#000;border:none;border-radius:0;font-weight:normal;padding:5px 12px;min-height:28px;box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh),inset 2px 2px var(--lt);cursor:pointer}
+button:active{box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--dk),inset -2px -2px var(--lt),inset 2px 2px var(--sh)}
+button.s{background:var(--face);color:#000;border:none;padding:3px 9px;font-size:13px;min-height:26px}
+button.d,button.s.d{color:#b00000}
+button.on2{font-weight:bold;box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--dk),inset -2px -2px var(--lt),inset 2px 2px var(--sh);background:#d4d4d4;color:#000}
+input,select,textarea{border:none;border-radius:0;background:#fff;color:#000;padding:5px 6px;box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px var(--lt),inset 2px 2px var(--dk)}
+label{color:#000;font-size:13px}
+nav{background:var(--face);border-top:none;box-shadow:inset 0 1px var(--hi),inset 0 2px var(--lt),0 -1px var(--sh);padding:3px 3px calc(3px + env(safe-area-inset-bottom));gap:3px}
+nav button{background:var(--face);color:#000;padding:8px 2px;font-size:13px;box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi),inset -2px -2px var(--sh),inset 2px 2px var(--lt)}
+nav button.on{color:#000;font-weight:bold;background:#d4d4d4;box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--dk),inset -2px -2px var(--lt),inset 2px 2px var(--sh)}
+.k div{background:#fff;border-radius:0;box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px var(--lt),inset 2px 2px var(--dk)}
+.k b{font-family:"Courier New",monospace;font-size:18px}
+.row{border-bottom:1px dotted #808080}
+.p{color:#006400}.l{color:#b00000}
+.hint{background:#ffffe1;border:1px solid #000;border-radius:0;color:#000}
+.mut{color:#404040}
+.tb{background:#fff;box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh)}
+.tb th{background:var(--face);color:#000;font-weight:normal;border-bottom:none;box-shadow:inset -1px -1px var(--dk),inset 1px 1px var(--hi)}
+.tb td{border-bottom:1px dotted #d0d0d0}
+.ch{border-radius:0;border:1px solid #000}
+.ch.r{background:#fff;color:#000;border:1px solid #000}
+.sb{border-radius:0;border:1px solid #000}
+.del{opacity:.55}
+/* login */
+.lgn .opt{display:flex;gap:8px;flex-wrap:wrap}
+.lgn .opt label{flex:1 1 150px;display:flex;gap:8px;align-items:center;padding:10px;background:#fff;cursor:pointer;box-shadow:inset -1px -1px var(--hi),inset 1px 1px var(--sh),inset -2px -2px var(--lt),inset 2px 2px var(--dk);font-size:14px}
+.lgn .opt label.on{outline:2px solid var(--navy);font-weight:bold}
+.wapp{max-width:1220px}
+:is(.wapp,.lgn) input[type=date],:is(.wapp,.lgn) input[type=time]{max-width:170px}
+:is(.wapp,.lgn) :where(input,select,textarea){width:auto}
+:is(.wapp,.lgn) label{display:inline-flex;margin:0;align-items:center;gap:4px;font-size:13px;color:#000}
+:is(.wapp,.lgn) .grid>label{display:block;text-align:right}
+:is(.wapp,.lgn) .grid>input,:is(.wapp,.lgn) .grid>select{width:100%;max-width:460px}
+:is(.wapp,.lgn) .grid input[type=date],:is(.wapp,.lgn) .grid input[type=time]{width:auto}
+.mrow{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.mhint{color:#404040;font-size:12px}
+:is(.wapp,.lgn) .kpi legend{font-size:12px}
+@media (max-width:720px){:is(.wapp,.lgn) .grid>label{text-align:left}.wapp .toolbar input[type=date]{max-width:150px}}
+
 </style></head><body>
 <div id="app"></div>
 <script>
@@ -43,13 +214,12 @@ function calc(f){const km=Math.max(0,n(f.end)-n(f.start)),dk=n(f.dieselKm!==unde
 function guess(f){const p=S.trips.filter(x=>!x.deleted&&(x.dest==f.dest&&x.size==f.size));if(!p.length)return null;const a=k=>p.reduce((s,x)=>s+n(x[k]),0)/p.length;
  const km=p.reduce((s,x)=>s+n(x.end)-n(x.start),0)/p.length,dk=n(S.set.dieselKm[f.veh]||a('dieselKm')),rate=(RC.r[f.dest]||[])[RC.sizes.indexOf(f.size)]||0;
  const re=a('toll')+a('labour')+a('points')*n(S.set.extra),cost=km*dk+re+a('wages');return{km,cost,rate,profit:rate+re-cost,n:p.length,toll:a('toll'),labour:a('labour'),wages:a('wages')}}
-function login(){$('#app').innerHTML=`<header><b>PMJ Transporter</b>${langSel()}</header><div class="card"><label>${t('login')}</label><select id="r"><option value="admin">Admin</option><option value="transporter">Transporter</option></select><label>${t('pin')}</label><input id="pin" type="password" inputmode="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false">${S.set.url?'':'<p class="mut">Demo PINs (no sheet linked): Admin 1111, Transporter 2222.</p>'}<button onclick="doLogin()">${t('login')}</button></div>`}
 const langSel=()=>`<select style="width:auto" onchange="S.lang=this.value;save();render()">${[['en','English'],['hi','हिंदी'],['mr','मराठी']].map(l=>`<option value="${l[0]}" ${S.lang==l[0]?'selected':''}>${l[1]}</option>`).join('')}</select>`;
 async function doLogin(r0,p0){const auto=!!r0,r=r0||$('#r').value,pin=p0||$('#pin').value;U={role:r,pin};
- if(S.set.url){let d;try{d=await(await fetch(S.set.url+'?pin='+encodeURIComponent(pin))).json()}catch(e){if(auto){render();return toast('Offline: showing data saved on phone')}U=null;return toast('Cannot reach the Google Sheet. Set the deployment access to Anyone.')}if(d.error){U=null;delete localStorage.pmjU;if(auto)render();return toast(d.error=='bad pin'?'Wrong PIN (check ADMIN_PIN / DRIVER_PIN in Apps Script)':'Server error: '+d.error)}const pt=S.trips.filter(x=>x._pend),pe=S.exps.filter(x=>x._pend);U.role=d.role;localStorage.pmjU=JSON.stringify(U);for(const k in d.settings||{}){try{S.set[k]=JSON.parse(d.settings[k])}catch(e){}}if(S.set.rc)RC.r=S.set.rc;S.trips=d.trips.map(x=>({...x,deleted:x.status=='Deleted'}));S.exps=d.exps.map(x=>({...x,deleted:x.status=='Deleted'}));pt.forEach(x=>{const i=S.trips.findIndex(y=>y.id==x.id);i<0?S.trips.push(x):S.trips[i]=x});pe.forEach(x=>{const i=S.exps.findIndex(y=>y.id==x.id);i<0?S.exps.push(x):S.exps[i]=x});save()}
- else{const p=S.set.pins||{admin:'1111',transporter:'2222'};if(p[r]!=pin){U=null;delete localStorage.pmjU;return toast('Wrong PIN')}localStorage.pmjU=JSON.stringify(U)}FM=null;tab='trips';migrate();render();if(S.trips.concat(S.exps).some(x=>x._pend))flush().then(render)}
-function render(){if(!U)return login();const tabs=[['trips','trips'],['exp','exp'],['dash','dash']].concat(adm()?[['set','set']]:[]);
- $('#app').innerHTML=`<header><b>PMJ · ${adm()?'Admin':'Transporter'} <small style="opacity:.7;font-size:11px;font-weight:400">v6</small> <span id="sync" onclick="event.stopPropagation();flush().then(render)" style="font-size:12px;cursor:pointer"></span></b><span>${langSel()} <button class="s" style="color:#fff;border-color:#fff" onclick="U=null;delete localStorage.pmjU;render()">${t('out')}</button></span></header><div id="v"></div><nav>${tabs.map(x=>`<button class="${tab==x[0]?'on':''}" onclick="tab='${x[0]}';FM=null;render()">${t(x[1])}</button>`).join('')}</nav>`;
+ if(S.set.url){let d;try{d=await(await fetch(S.set.url+'?pin='+encodeURIComponent(pin))).json()}catch(e){if(auto){render();return toast('Offline: showing data saved on phone')}U=null;return toast('Cannot reach the Google Sheet. Set the deployment access to Anyone.')}if(d.error){U=null;delete localStorage.pmjU;if(auto)render();return toast(d.error=='bad pin'?'Wrong PIN (check ADMIN_PIN / DRIVER_PIN in Apps Script)':'Server error: '+d.error)}const pt=S.trips.filter(x=>x._pend),pe=S.exps.filter(x=>x._pend);U.role=d.role;localStorage.pmjU=JSON.stringify(U);delete localStorage.pmjMU;MU=null;LM='fixed';localStorage.pmjLM='fixed';for(const k in d.settings||{}){try{S.set[k]=JSON.parse(d.settings[k])}catch(e){}}if(S.set.rc)RC.r=S.set.rc;S.trips=d.trips.map(x=>({...x,deleted:x.status=='Deleted'}));S.exps=d.exps.map(x=>({...x,deleted:x.status=='Deleted'}));pt.forEach(x=>{const i=S.trips.findIndex(y=>y.id==x.id);i<0?S.trips.push(x):S.trips[i]=x});pe.forEach(x=>{const i=S.exps.findIndex(y=>y.id==x.id);i<0?S.exps.push(x):S.exps[i]=x});save()}
+ else{const p=S.set.pins||{admin:'1111',transporter:'2222'};if(p[r]!=pin){U=null;delete localStorage.pmjU;return toast('Wrong PIN')}localStorage.pmjU=JSON.stringify(U);delete localStorage.pmjMU;MU=null;LM='fixed';localStorage.pmjLM='fixed'}FM=null;tab='trips';migrate();render();if(S.trips.concat(S.exps).some(x=>x._pend))flush().then(render)}
+function render(){if(MU)return mRender();if(!U)return login();const tabs=[['trips','trips'],['exp','exp'],['dash','dash']].concat(adm()?[['set','set']]:[]);
+ $('#app').innerHTML=`<header><b>PMJ · Fixed vehicle · ${adm()?'Admin':'Transporter'} <small style="opacity:.8;font-size:11px;font-weight:400">v8</small> <span id="sync" onclick="event.stopPropagation();flush().then(render)" style="font-size:12px;cursor:pointer"></span></b><span>${langSel()} <button class="s" style="color:#fff;border-color:#fff" onclick="U=null;delete localStorage.pmjU;render()">${t('out')}</button></span></header><div id="v"></div><nav>${tabs.map(x=>`<button class="${tab==x[0]?'on':''}" onclick="tab='${x[0]}';FM=null;render()">${t(x[1])}</button>`).join('')}</nav>`;
  ({trips:vTrips,exp:vExp,dash:vDash,set:vSet,bin:vBin})[tab]()}
 const inp=(k,lb,ty='text',ex='')=>`<div><label>${t(lb)}</label><input id="f_${k}" type="${ty}" value="${esc(FM[k]??'')}" oninput="FM.${k}=this.value;${ex}"></div>`;
 function vTrips(){if(FM)return tripForm();const L=S.trips.filter(x=>!x.deleted).filter(x=>!Q||[x.lr,x.veh,x.dest,x.driver,x.date].join(' ').toLowerCase().includes(Q)).sort((a,b)=>b.date>a.date?1:b.date<a.date?-1:n(b.start)-n(a.start));
@@ -291,9 +461,201 @@ const _st2=saveTrip;saveTrip=async function(){if(BUSY)return;const f=FM;if(!f.da
  BUSY=1;try{await _st2()}finally{BUSY=0}};
 const _se=saveExp;saveExp=async function(){if(BUSY)return;if(!FM.date)return toast('Enter the date');if(n(FM.cost)<0)return toast('Cost cannot be negative');BUSY=1;try{await _se()}finally{BUSY=0}};
 
+// ===================== MARKET VEHICLE MODE (separate Google Sheet) =====================
+const MKT_URL='https://script.google.com/macros/s/AKfycby9Wv5w14JqjHh526y1nb4mZltNLXQB5kg7RP6z66F0cM38G2EMPcYLEIJ9G0JSoQDx5w/exec';
+let MS=JSON.parse(localStorage.pmjM||'null')||{trips:[],set:{},users:[],names:[],url:''},MU=null,MT='new',MF=null,MQ={q:'',from:'',to:'',type:'',paid:'',del:false},MD={p:'month',from:'',to:''},LM=localStorage.pmjLM||'fixed';
+MS.trips=MS.trips||[];MS.set=MS.set||{};
+const msave=()=>{try{localStorage.pmjM=JSON.stringify(MS)}catch(e){toast('Phone storage is full')}};
+const murl=()=>MS.url||(/^https:/.test(MKT_URL)?MKT_URL:'');
+const madm=()=>MU&&MU.role=='admin';
+const mclean=x=>{const o={};for(const k in x)if(k[0]!='_')o[k]=x[k];return o};
+async function mapi(b,quiet){const u=murl();if(!u)return null;try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'text/plain'},body:JSON.stringify({...b,user:MU?MU.name:'',pin:MU?MU.pin:''})});return await r.json()}catch(e){if(!quiet)toast('No connection: saved on phone');return null}}
+const nowHM=()=>{const d=new Date();return pad2(d.getHours())+':'+pad2(d.getMinutes())};
+const mSizes=()=>MS.set.sizes&&MS.set.sizes.length?MS.set.sizes:RC.sizes;
+const mRC=()=>MS.set.rc&&Object.keys(MS.set.rc).length?MS.set.rc:(S.set.rc||RC.r);
+const mDests=()=>madm()?Object.keys(mRC()):(MS.set.dests&&MS.set.dests.length?MS.set.dests:Object.keys(RC.r));
+function mlook(x){const r=mRC()[String(x.dest||'').toUpperCase()],i=mSizes().indexOf(x.size);return r&&i>=0?n(r[i]):0}
+function mc(x){const ad=x.type=='adhoc',pend=ad&&(x.adhocStatus||'Pending')=='Pending',rej=ad&&x.adhocStatus=='Rejected';
+ const rate=ad?(rej?0:n(x.onidaApproved)):(n(x.rate)>0?n(x.rate):mlook(x)),ex=n(x.points)*n(x.extraRate!==undefined&&x.extraRate!==''?x.extraRate:(MS.set.extra??500)),lab=n(x.labour),hal=n(x.halting),cost=n(x.cost),bill=rate+ex+lab+hal,out=cost+lab+hal;
+ return{ad,pend,rej,rate,ex,lab,hal,cost,bill,out,profit:bill-out}}
+const mst=x=>x.status=='Deleted'?'Deleted':x.type!='adhoc'?'Regular':'Ad-hoc: '+(x.adhocStatus||'Pending');
+const mstc=x=>x.status=='Deleted'?'st-Withdrawn':x.type!='adhoc'?'':({Pending:'st-Pending',Approved:'st-Approved',Rejected:'st-Rejected'})[x.adhocStatus||'Pending'];
+// ---------- login ----------
+async function mNames(){const sel=$('#mu');if(!murl()){return}const r=await mapi({action:'users'},1);if(r&&r.users){MS.names=r.users;msave();if(sel&&!sel.value){sel.innerHTML=r.users.map(u=>`<option>${esc(u)}</option>`).join('')}}}
+async function mLogin(name,pin){const auto=!!name;name=name||($('#mu')&&$('#mu').value);pin=pin||($('#mp')&&$('#mp').value);const ue=$('#murl');if(ue&&ue.value.trim()){MS.url=ue.value.trim();msave()}
+ if(!murl())return toast('Paste the market server link first');if(!name||!pin)return toast('Select user and type PIN');
+ MU={name,pin,role:MS.me&&MS.me.name==name?MS.me.role:'user'};const r=await mapi({action:'load'},1);
+ if(!r){if(MS.me&&MS.me.name==name&&MS.lp==pin){MU.role=MS.me.role;localStorage.pmjMU=JSON.stringify(MU);render();return toast('Offline: showing data saved on phone')}MU=null;if(!auto)toast('No connection to market server');else render();return}
+ if(r.error){MU=null;delete localStorage.pmjMU;render();return toast(r.error=='bad pin'?`Wrong PIN (${r.left} tries left)`:r.error=='locked'?`Locked for ${r.minutes} min (too many wrong PINs)`:r.error=='unknown user'?'Unknown user':'Server: '+r.error)}
+ MU.role=r.user.role;MS.me=r.user;MS.lp=pin;delete localStorage.pmjU;U=null;FM=null;mMerge(r);localStorage.pmjMU=JSON.stringify(MU);localStorage.pmjLM=LM='market';
+ if(madm()&&!(r.settings.rc&&Object.keys(r.settings.rc).length)){const s=await mapi({action:'settings',data:{rc:S.set.rc||RC.r,sizes:RC.sizes,extra:n(S.set.extra)||500}},1);if(s&&s.settings){MS.set=s.settings;msave();toast('Rate card copied to market server')}}
+ MT=MT||'new';render();mflush()}
+function mMerge(r){const pend=MS.trips.filter(x=>x._pend);MS.trips=(r.trips||[]).filter(x=>!pend.some(p=>p.id==x.id)).concat(pend);MS.set=r.settings||{};if(r.users)MS.users=r.users;msave()}
+async function mReload(){const r=await mapi({action:'load'});if(r&&!r.error){mMerge(r);render();toast('Synced')}else if(r&&r.error)toast(r.error)}
+function mOut(){MU=null;delete localStorage.pmjMU;MF=null;render()}
+let MFL=0;async function mflush(){if(MFL||!MU)return;MFL=1;try{for(const x of MS.trips.filter(y=>y._pend)){const a=x._pend,r=await mapi(a=='save'?{action:'save',data:mclean(x)}:{action:a,id:x.id},1);if(!r)break;if(r.ok){delete x._pend;if(r.trip)Object.assign(x,r.trip)}else{x._err=r.error;toast('Not saved: '+r.error);break}}}finally{MFL=0;msave();mSync()}}
+function mSync(){const e=$('#msync');if(!e)return;const c=MS.trips.filter(x=>x._pend).length;e.textContent=c?`⟳ ${c} not synced`:'✓ Synced';e.style.color=c?'#b00000':''}
+addEventListener('online',()=>mflush());setInterval(()=>{if(navigator.onLine&&MU&&MS.trips.some(x=>x._pend))mflush()},60000);
+// ---------- shell ----------
+function mRender(){const A=madm(),pend=MS.trips.filter(x=>x.status!='Deleted'&&x.type=='adhoc'&&(x.adhocStatus||'Pending')=='Pending').length;
+ const tabs=A?[['new','New'],['list','Entries'],['appr','Approvals'+(pend?` (${pend})`:'')],['dash','Dashboard'],['set','Settings']]:[['new','New entry'],['list','My entries']];
+ if(!tabs.some(x=>x[0]==MT))MT='new';
+ $('#app').innerHTML=`<div class="win app wapp"><div class="title"><span class="t">PMJ Transporter — Market Vehicles</span><button class="btn sm" onclick="mReload()" title="Get latest data">⟳ Sync</button><button class="btn tbtn" onclick="mOut()" title="Log off">×</button></div>
+ <div class="body"><div class="tabs">${tabs.map(x=>`<button class="tab ${MT==x[0]?'on':''}" onclick="MT='${x[0]}';MF=null;render()">${x[1]}</button>`).join('')}</div><div class="panel" id="mv"></div>
+ <div class="status"><div class="grow">${esc(MU.name)} · ${A?'Admin':'User'}</div><div id="msync" style="cursor:pointer" onclick="mflush()"></div><div>v8</div></div></div></div>`;
+ ({new:mNew,list:mList,appr:mAppr,dash:mDash2,set:mSet})[MT]();mSync()}
+// ---------- entry form ----------
+function mBlank(){return{id:uid(),date:today(),time:nowHM(),type:'regular',points:0,_lr:['']}}
+function mNew(){if(!MF)MF=mBlank();const f=MF,A=madm(),tn=[...new Set(MS.trips.map(x=>x.transporter).filter(Boolean))].sort(),vs=[...new Set(MS.trips.map(x=>x.veh).filter(Boolean))],ed=MS.trips.some(x=>x.id==f.id);
+ if(!f._lr)f._lr=splitLR(f.lr).list.length?splitLR(f.lr).list:[''];
+ const lock=!A&&ed&&(f.adhocStatus=='Approved'||f.paid=='yes');
+ $('#mv').innerHTML=`${lock?'<div class="warnbox">⚠ This entry is approved or paid. Only admin can change it.</div>':''}
+ <fieldset><legend>${ed?'Edit entry':'New market vehicle entry'}</legend><div class="grid">
+ <label>Vehicle type</label><div class="mrow"><label><input type="radio" class="chk" name="mty" ${f.type!='adhoc'?'checked':''} onchange="MF.type='regular';mNew()"> Regular (rate card)</label><label><input type="radio" class="chk" name="mty" ${f.type=='adhoc'?'checked':''} onchange="MF.type='adhoc';mNew()"> Special / ad-hoc (Onida approval)</label></div>
+ <label>Date *</label><div class="mrow"><input type="date" value="${esc(f.date)}" onchange="MF.date=this.value"><label>Time</label><input type="time" value="${esc(f.time)}" onchange="MF.time=this.value"></div>
+ <label>LR No(s)</label><div id="mlr">${mLrUI()}</div>
+ <label>Transporter / owner *</label><input list="mtn" value="${esc(f.transporter)}" oninput="MF.transporter=this.value"><datalist id="mtn">${tn.map(v=>`<option>${esc(v)}`).join('')}</datalist>
+ <label>Vehicle No</label><input list="mvn" value="${esc(f.veh)}" oninput="MF.veh=this.value.toUpperCase().replace(/\\s+/g,'')"><datalist id="mvn">${vs.map(v=>`<option>${esc(v)}`).join('')}</datalist>
+ <label>Vehicle size</label><select onchange="MF.size=this.value;mCalc()"><option value="">-</option>${mSizes().map(s=>`<option ${f.size==s?'selected':''}>${esc(s)}</option>`).join('')}</select>
+ <label>Destination *</label><input list="mdl" value="${esc(f.dest)}" oninput="MF.dest=this.value.toUpperCase();mCalc()"><datalist id="mdl">${mDests().map(d=>`<option>${esc(d)}`).join('')}</datalist>
+ <label>Vehicle cost ₹ *</label><input type="number" inputmode="decimal" value="${esc(f.cost??'')}" oninput="MF.cost=this.value;mCalc()" placeholder="Fixed amount agreed with owner">
+ <label class="cl">Labour ₹</label><input type="number" inputmode="decimal" class="bl" value="${esc(f.labour??'')}" oninput="MF.labour=this.value;mCalc()">
+ <label class="cH">Halting ₹</label><input type="number" inputmode="decimal" class="bh" value="${esc(f.halting??'')}" oninput="MF.halting=this.value;mCalc()">
+ <label class="ce">Extra points</label><input id="mpts" type="number" class="be" value="${esc(f.points??0)}" oninput="MF.points=this.value;mCalc()">
+ ${f.type=='adhoc'?`<label>Onida approved ₹ *</label><input type="number" inputmode="decimal" value="${esc(f.onidaApproved??'')}" oninput="MF.onidaApproved=this.value;mCalc()" placeholder="Special amount Onida approved">
+ <label>Approval ref</label><input value="${esc(f.approvalRef)}" oninput="MF.approvalRef=this.value" placeholder="Mail subject / approval no / name">
+ <label>Approval proof</label><div class="mrow"><input type="file" id="mfile" accept="image/*,application/pdf" style="max-width:260px">${f.approvalFile?`<a href="${esc(f.approvalFile)}" target="_blank">Open file</a>`:''}</div>
+ ${ed?`<label>Approval status</label><div><b class="st ${mstc(f)}">${esc(f.adhocStatus||'Pending')}</b>${f.adhocRemark?' · '+esc(f.adhocRemark):''}</div>`:''}`:''}
+ ${A&&f.type!='adhoc'?`<label>Onida rate ₹</label><input type="number" value="${esc(f.rate??'')}" oninput="MF.rate=this.value;mCalc()" placeholder="Empty = from rate card">`:''}
+ ${A?`<label>Paid to owner?</label><select onchange="MF.paid=this.value"><option value="no">No</option><option value="yes" ${f.paid=='yes'?'selected':''}>Yes</option></select>`:''}
+ <label>Remark</label><input value="${esc(f.remark)}" oninput="MF.remark=this.value"></div></fieldset>
+ <fieldset><legend>Calculation</legend><div class="kpis" id="mcalc"></div></fieldset>
+ <div class="mrow" style="margin-top:10px"><button class="btn def" ${lock?'disabled':''} onclick="mSave()">💾 Save</button><button class="btn" onclick="MF=null;${ed?"MT='list';":''}render()">${ed?'Cancel':'Clear'}</button>
+ ${ed&&!lock?(f.status=='Deleted'?`<button class="btn" onclick="mDel('${f.id}','restore')">↩ Restore</button>`:`<button class="btn" onclick="mDel('${f.id}','delete')">🗑 Delete</button>`):''}</div>`;mCalc()}
+function mLrUI(){const a=MF._lr;return a.map((v,i)=>`<div class="mrow" style="margin-bottom:3px"><input inputmode="numeric" placeholder="LR ${i+1}" value="${esc(v)}" oninput="MF._lr[${i}]=this.value;mLrSync()" style="max-width:180px">${a.length>1?`<button class="btn sm" onclick="MF._lr.splice(${i},1);mLrRe()">✕</button>`:''}</div>`).join('')+`<button class="btn sm" onclick="MF._lr.push('');mLrRe(1)">+ LR</button> <span class="mhint" id="mlrc"></span>`}
+function mLrRe(f){$('#mlr').innerHTML=mLrUI();mLrSync();if(f){const i=$('#mlr').querySelectorAll('input');i[i.length-1].focus()}}
+function mLrSync(){const l=MF._lr.flatMap(v=>splitLR(v).list);MF.lr=l.join(', ');MF.points=Math.max(0,l.length-1);const e=$('#mpts');if(e)e.value=MF.points;const c=$('#mlrc');if(c)c.textContent=l.length?`${l.length} LR → ${MF.points} extra point(s)`:'';mCalc()}
+function mCalc(){const e=$('#mcalc');if(!e)return;const c=mc(MF),K=(l,v,cl='')=>`<fieldset class="kpi"><legend>${l}</legend><div class="v ${cl}">${v}</div></fieldset>`;
+ e.innerHTML=K('Paid out (cost+labour+halting)',fmt(c.out))+(madm()?K(c.ad?'Onida approved':'Onida rate',c.rate?fmt(c.rate):'⚠ not set',c.rate?'':'l')+K('Extra points ₹',fmt(c.ex))+K('Billable to Onida',fmt(c.bill))+K(c.pend?'Profit (if approved)':'Profit / Loss',fmt(c.profit),c.profit<0?'l':'p'):(c.ad?K('Onida approved',fmt(c.rate)):''))}
+let MSB=0;async function mSave(){if(MSB)return;const f=MF;if(!f.date)return toast('Enter date');if(!String(f.transporter||'').trim())return toast('Enter transporter / owner name');if(!f.dest)return toast('Enter destination');if(!(n(f.cost)>0))return toast('Enter vehicle cost');
+ for(const k of['cost','labour','halting','points','onidaApproved','rate'])if(n(f[k])<0)return toast('Numbers cannot be negative');
+ if(f.type=='adhoc'&&!(n(f.onidaApproved)>0))return toast('Enter the amount Onida approved');
+ if(f.date>today()&&!confirm('Date is in the future. Save anyway?'))return;
+ const d=f.lr&&MS.trips.find(x=>x.id!=f.id&&x.status!='Deleted'&&x.date==f.date&&String(x.lr)==f.lr);if(d&&!confirm('Same date and LR already saved. Save anyway?'))return;
+ const c=mc(f);if(madm()&&f.type!='adhoc'&&!c.rate&&!confirm('No Onida rate for this destination and size. Save anyway?'))return;
+ MSB=1;try{const fi=$('#mfile');if(f.type=='adhoc'&&fi&&fi.files[0]){const file=fi.files[0];if(file.size>8e6){toast('File is too big (max 8 MB)');return}toast('Uploading approval file…');const data=await new Promise(ok=>{const r=new FileReader();r.onload=()=>ok(r.result);r.readAsDataURL(file)});const u=await mapi({action:'upload',name:`${f.date}_${f.lr||'adhoc'}_${file.name}`,type:file.type,data});if(u&&u.url)f.approvalFile=u.url;else toast('File not uploaded. Entry saved without file.')}
+ const o=mclean(f);o.transporter=String(o.transporter).trim().replace(/\s+/g,' ');o.dest=String(o.dest).toUpperCase().trim();if(!o.createdBy)o.createdBy=MU.name;if(!o.status)o.status='Active';if(o.type=='adhoc'&&!o.adhocStatus)o.adhocStatus='Pending';o._pend='save';
+ const i=MS.trips.findIndex(x=>x.id==o.id);if(i<0)MS.trips.push(o);else MS.trips[i]=o;msave();MF=null;
+ const r=await mapi({action:'save',data:mclean(o)});if(r&&r.ok){delete o._pend;Object.assign(o,r.trip);toast('Saved ✓')}else if(r&&r.error){toast('Not saved: '+r.error);delete o._pend;if(i<0)MS.trips.splice(MS.trips.indexOf(o),1);MF={...o}}
+ msave();render()}finally{MSB=0}}
+async function mDel(id,a){const x=MS.trips.find(y=>y.id==id);if(!x)return;if(a=='delete'&&!confirm('Delete this entry? It stays in the deleted list and admin can restore it.'))return;
+ x.status=a=='delete'?'Deleted':'Active';x._pend=a;msave();MF=null;MT='list';const r=await mapi({action:a,id});if(r&&r.ok){delete x._pend;Object.assign(x,r.trip)}else if(r&&r.error){toast(r.error);delete x._pend;x.status=a=='delete'?'Active':'Deleted'}msave();render()}
+// ---------- list ----------
+function mFilter(){const q=MQ.q.toLowerCase();return MS.trips.filter(x=>(MQ.del?x.status=='Deleted':x.status!='Deleted')&&(!MQ.from||x.date>=MQ.from)&&(!MQ.to||x.date<=MQ.to)&&(!MQ.type||x.type==MQ.type||(MQ.type=='pending'&&x.type=='adhoc'&&(x.adhocStatus||'Pending')=='Pending'))&&(!MQ.paid||(x.paid||'no')==MQ.paid)&&(!q||[x.lr,x.transporter,x.veh,x.dest,x.createdBy,x.remark,x.approvalRef].join(' ').toLowerCase().includes(q))).sort((a,b)=>(b.date+(b.time||''))>(a.date+(a.time||''))?1:-1)}
+function mList(){const A=madm(),L=mFilter(),C=L.map(x=>({x,c:mc(x)})),sum=k=>C.reduce((t,o)=>t+o.c[k],0);
+ const hd=['Date','Time','LR','Transporter','Vehicle','Destination','Type / status','Cost','Labour','Halting','Paid out'].concat(A?['Onida','Billable','Profit','Paid','By']:[]);
+ $('#mv').innerHTML=`<div class="toolbar"><input type="search" placeholder="Search LR / transporter / destination" value="${esc(MQ.q)}" oninput="MQ.q=this.value;mListRows()" style="flex:1 1 200px">
+ <label>From <input type="date" value="${MQ.from}" onchange="MQ.from=this.value;mList()"></label><label>To <input type="date" value="${MQ.to}" onchange="MQ.to=this.value;mList()"></label>
+ <label>Type <select onchange="MQ.type=this.value;mList()">${[['','All'],['regular','Regular'],['adhoc','Ad-hoc'],['pending','Ad-hoc pending']].map(o=>`<option value="${o[0]}" ${MQ.type==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>
+ ${A?`<label>Paid <select onchange="MQ.paid=this.value;mList()">${[['','All'],['no','Unpaid'],['yes','Paid']].map(o=>`<option value="${o[0]}" ${MQ.paid==o[0]?'selected':''}>${o[1]}</option>`).join('')}</select></label>`:''}
+ <label><input type="checkbox" class="chk" ${MQ.del?'checked':''} onchange="MQ.del=this.checked;mList()"> Deleted</label>
+ <div class="sep"></div><button class="btn sm" onclick="MF=null;MT='new';render()">+ New</button>${A?`<button class="btn sm" onclick="mXlsx(MQ.from,MQ.to)">⬇ Excel</button>`:''}</div>
+ <div class="lvwrap"><table class="lv"><thead><tr>${hd.map((h,i)=>`<th class="${i>=7&&h!='Paid'&&h!='By'?'num':''}">${h}</th>`).join('')}</tr></thead><tbody id="mrows"></tbody><tfoot id="mfoot"></tfoot></table></div>
+ <p class="mhint">Tap a row to open it. ${L.length} entries.</p>`;mListRows()}
+function mListRows(){const A=madm(),L=mFilter(),C=L.map(x=>({x,c:mc(x)})),sum=k=>C.reduce((t,o)=>t+o.c[k],0),cols=11+(A?5:0);
+ $('#mrows').innerHTML=C.length?C.map(({x,c})=>`<tr onclick="mOpen('${x.id}')"><td>${dmy(x.date)}</td><td>${esc(x.time||'')}</td><td>${esc(x.lr||'')}</td><td>${esc(x.transporter)}</td><td>${esc(x.veh||'')}</td><td>${esc(x.dest)}</td><td class="st ${mstc(x)}">${mst(x)}${x._pend?' ⟳':''}</td>
+ <td class="num">${fmt(c.cost)}</td><td class="num">${fmt(c.lab)}</td><td class="num">${fmt(c.hal)}</td><td class="num">${fmt(c.out)}</td>${A?`<td class="num">${fmt(c.rate)}</td><td class="num">${fmt(c.bill)}</td><td class="num ${c.profit<0?'l':'p'}">${c.pend?'('+fmt(c.profit)+')':fmt(c.profit)}</td><td class="${x.paid=='yes'?'st-Approved':'st-Rejected'} st">${x.paid=='yes'?'Paid':'Unpaid'}</td><td>${esc(x.createdBy||'')}</td>`:''}</tr>`).join(''):`<tr><td class="empty" colspan="${cols}">No entries</td></tr>`;
+ $('#mfoot').innerHTML=C.length?`<tr><td colspan="7">TOTAL (${C.length})</td><td class="num">${fmt(sum('cost'))}</td><td class="num">${fmt(sum('lab'))}</td><td class="num">${fmt(sum('hal'))}</td><td class="num">${fmt(sum('out'))}</td>${A?`<td class="num">${fmt(sum('rate'))}</td><td class="num">${fmt(sum('bill'))}</td><td class="num">${fmt(C.filter(o=>!o.c.pend).reduce((t,o)=>t+o.c.profit,0))}</td><td colspan="2"></td>`:''}</tr>`:''}
+function mOpen(id){const x=MS.trips.find(y=>y.id==id);if(!x)return;MF={...x,_lr:null};MT='new';render()}
+// ---------- ad-hoc approvals (admin) ----------
+function mAppr(){const P=MS.trips.filter(x=>x.status!='Deleted'&&x.type=='adhoc').sort((a,b)=>b.date>a.date?1:-1),pend=P.filter(x=>(x.adhocStatus||'Pending')=='Pending'),done=P.filter(x=>(x.adhocStatus||'Pending')!='Pending').slice(0,30);
+ const tb=(L,act)=>`<div class="lvwrap"><table class="lv"><thead><tr><th>Date</th><th>LR</th><th>Transporter</th><th>Destination</th><th class="num">Cost</th><th class="num">Onida approved</th><th class="num">Profit</th><th>Ref / proof</th><th>By</th><th>${act?'Action':'Status'}</th></tr></thead><tbody>${L.length?L.map(x=>{const c=mc({...x,adhocStatus:'Approved'});return`<tr><td>${dmy(x.date)}</td><td>${esc(x.lr||'')}</td><td>${esc(x.transporter)}</td><td>${esc(x.dest)}</td><td class="num">${fmt(c.cost)}</td><td class="num">${fmt(n(x.onidaApproved))}</td><td class="num ${c.profit<0?'l':'p'}">${fmt(c.profit)}</td><td>${esc(x.approvalRef||'')} ${x.approvalFile?`<a href="${esc(x.approvalFile)}" target="_blank">file</a>`:''}</td><td>${esc(x.createdBy||'')}</td>
+ <td>${act?`<button class="btn sm" onclick="mDecide('${x.id}','approve')">✔ Approve</button> <button class="btn sm" onclick="mDecide('${x.id}','reject')">✖ Reject</button>`:`<span class="st ${mstc(x)}">${esc(x.adhocStatus)}</span>${x.adhocRemark?' · '+esc(x.adhocRemark):''}`}</td></tr>`}).join(''):`<tr><td class="empty" colspan="10">None</td></tr>`}</tbody></table></div>`;
+ $('#mv').innerHTML=`<fieldset><legend>Waiting for approval (${pend.length})</legend>${tb(pend,1)}<p class="mhint">Approve = Onida accepted the special rate. You can change the amount. Reject = Onida will not pay it (counted as ₹0, a loss).</p></fieldset><fieldset><legend>Recent decisions</legend>${tb(done,0)}</fieldset>`}
+async function mDecide(id,a){const x=MS.trips.find(y=>y.id==id);let amount,remark='';if(a=='approve'){const v=prompt('Amount Onida approved (₹):',x.onidaApproved||'');if(v===null)return;amount=n(v);if(!(amount>0))return toast('Enter a valid amount');remark=prompt('Remark (optional):','')||''}else{const v=prompt('Reason for reject:','');if(v===null)return;remark=v}
+ const r=await mapi({action:a,id,amount,remark});if(r&&r.ok){Object.assign(x,r.trip);msave();toast(a=='approve'?'Approved ✓':'Rejected');render()}else toast(r&&r.error?r.error:'No connection. Try again online.')}
+// ---------- dashboard (admin) ----------
+function mRng(){const s=DR;DR=MD;const r=rng();DR=s;return r}
+function mStats2(f,to){const A=MS.trips.filter(x=>x.status!='Deleted'&&(!f||x.date>=f)&&(!to||x.date<=to)).map(x=>({x,c:mc(x)})),D=A.filter(o=>!o.c.pend),P=A.filter(o=>o.c.pend),s=(L,k)=>L.reduce((t,o)=>t+o.c[k],0);
+ const tot={trips:A.length,lrs:A.reduce((t,o)=>t+lrN(o.x),0),bill:s(D,'bill'),out:s(D,'out'),cost:s(A,'cost'),lab:s(D,'lab'),hal:s(D,'hal'),ex:s(D,'ex'),rate:s(D,'rate'),profit:s(D,'profit'),pend:P.length,pendProfit:s(P,'profit'),rej:A.filter(o=>o.c.rej).length,loss:D.filter(o=>o.c.profit<0).length,unpaid:A.filter(o=>o.x.paid!='yes').reduce((t,o)=>t+o.c.cost,0),adhoc:A.filter(o=>o.c.ad).length};
+ const grp=k=>{const m={};A.forEach(({x,c})=>{const key=x[k]||'-',g=m[key]||(m[key]={k:key,trips:0,cost:0,bill:0,profit:0,unpaid:0,rate:0,out:0});g.trips++;g.cost+=c.cost;g.out+=c.out;if(!c.pend){g.bill+=c.bill;g.profit+=c.profit;g.rate+=c.rate}if(x.paid!='yes')g.unpaid+=c.cost});return Object.values(m).sort((a,b)=>b.trips-a.trips)};
+ const dm={};D.forEach(({x,c})=>{const g=dm[x.date]||(dm[x.date]={k:x.date,profit:0});g.profit+=c.profit});
+ return{A,D,P,tot,tr:grp('transporter'),dest:grp('dest'),by:grp('createdBy'),day:Object.values(dm).sort((a,b)=>a.k<b.k?-1:1)}}
+function mDash2(){const[f,to]=mRng(),m=mStats2(f,to),T=m.tot,K=(l,v,cl='',sub='')=>`<fieldset class="kpi"><legend>${l}</legend><div class="v ${cl}">${v}</div>${sub?`<div class="s">${sub}</div>`:''}</fieldset>`;
+ const lv=(h,rows)=>`<div class="lvwrap"><table class="lv"><thead><tr>${h.map((x,i)=>`<th class="${i?'num':''}">${x}</th>`).join('')}</tr></thead><tbody>${rows.length?rows.map(r=>`<tr>${r.map((c,i)=>`<td class="${i?'num':''}">${c}</td>`).join('')}</tr>`).join(''):`<tr><td class="empty" colspan="${h.length}">No data</td></tr>`}</tbody></table></div>`;
+ const pr=[['week','This week'],['month','This month'],['last','Last month'],['all','All'],['custom','Custom']];
+ const mx=Math.max(1,...m.day.map(d=>Math.abs(d.profit)));
+ let own='';if(S.trips&&S.trips.length){const o=stats(f,to).tot;own=`<fieldset><legend>Fixed vehicles vs market (same dates)</legend>${lv(['','Trips','Profit','Profit / trip'],[['Fixed vehicles',o.trips,pc(o.profit),o.trips?pc(o.profit/o.trips):'-'],['Market vehicles',T.trips-T.pend,pc(T.profit),T.trips-T.pend?pc(T.profit/(T.trips-T.pend)):'-']])}<p class="mhint">Fixed-vehicle numbers come from the data saved on this phone.</p></fieldset>`}
+ $('#mv').innerHTML=`<div class="toolbar">${pr.map(p=>`<button class="btn sm ${MD.p==p[0]?'def':''}" style="${MD.p==p[0]?'font-weight:bold':''}" onclick="MD.p='${p[0]}';mDash2()">${p[1]}</button>`).join('')}
+ ${MD.p=='custom'?`<label>From <input type="date" value="${MD.from}" onchange="MD.from=this.value;mDash2()"></label><label>To <input type="date" value="${MD.to}" onchange="MD.to=this.value;mDash2()"></label>`:''}<div class="sep"></div><button class="btn sm" onclick="mXlsx('${f}','${to}')">⬇ Excel</button><span class="mhint">${f?dmy(f)+' → '+dmy(to):'All dates'}</span></div>
+ <div class="kpis">${K('Market trips',T.trips,'',`${T.lrs} LRs · ${T.adhoc} ad-hoc`)}${K('Billable to Onida',fmt(T.bill))}${K('Paid out',fmt(T.out),'','cost + labour + halting')}${K('Profit / Loss',fmt(T.profit),T.profit<0?'l':'p',T.bill?(T.profit/T.bill*100).toFixed(1)+'% margin':'')}
+ ${K('Profit / trip',T.trips-T.pend?fmt(T.profit/(T.trips-T.pend)):'-')}${K('Ad-hoc pending',T.pend,T.pend?'st-Pending':'',T.pend?'expected '+fmt(T.pendProfit):'')}${K('Unpaid to owners',fmt(T.unpaid),T.unpaid?'l':'')}${K('Loss trips',T.loss,T.loss?'l':'',T.rej?T.rej+' rejected ad-hoc':'')}</div>
+ <div class="cols"><fieldset><legend>Where the money goes</legend><div class="kv">${[['Onida rate / approved',T.rate],['Extra points',T.ex],['Labour (billed)',T.lab],['Halting (billed)',T.hal],['= Billable',T.bill],['− Paid out',-T.out],['= Profit',T.profit]].map(r=>`<div>${r[0]}</div><div><b class="${r[1]<0?'l':''}">${fmt(r[1])}</b></div>`).join('')}</div><p class="mhint">Pending ad-hoc trips are not counted until approved.</p></fieldset>
+ <fieldset><legend>Profit per day</legend>${m.day.length?`<div class="chart">${m.day.slice(-14).map(d=>`<div class="c" title="${dmy(d.k)}: ${fmt(d.profit)}"><span class="lbl">${Math.round(d.profit/1000)}k</span><div class="b" style="height:${Math.abs(d.profit)/mx*120}px;${d.profit<0?'background:#b00000':''}"></div></div>`).join('')}</div><div class="chartx">${m.day.slice(-14).map(d=>`<div>${d.k.slice(8)}/${d.k.slice(5,7)}</div>`).join('')}</div>`:'<p class="mhint">No data</p>'}</fieldset></div>
+ <fieldset><legend>By transporter / owner</legend>${lv(['Transporter','Trips','Cost','Billable','Profit','Unpaid'],m.tr.map(g=>[esc(g.k),g.trips,fmt(g.cost),fmt(g.bill),pc(g.profit),g.unpaid?`<span class="l">${fmt(g.unpaid)}</span>`:'✓']))}</fieldset>
+ <fieldset><legend>By destination</legend>${lv(['Destination','Trips','Avg cost','Avg Onida','Avg profit'],m.dest.map(g=>[esc(g.k),g.trips,fmt(g.cost/g.trips),fmt(g.rate/g.trips),pc(g.profit/g.trips)]))}</fieldset>
+ <fieldset><legend>By user (who arranged)</legend>${lv(['User','Trips','Cost','Profit'],m.by.map(g=>[esc(g.k),g.trips,fmt(g.cost),pc(g.profit)]))}</fieldset>${own}
+ <fieldset><legend>⚠ Check these</legend>${(()=>{const L=m.A.filter(o=>!o.c.pend&&(o.c.profit<0||!o.c.rate));return L.length?lv(['Trip','Problem'],L.map(({x,c})=>[`<a href="#" onclick="mOpen('${x.id}');return false">${dmy(x.date)} · ${esc(x.dest)} · ${esc(x.transporter)}</a>`,!c.rate?'No Onida rate':'Loss '+fmt(c.profit)])):'<p class="mhint">All good ✅</p>'})()}</fieldset>`}
+// ---------- settings (admin) ----------
+let MUF=null;
+function mSet(){const s=MS.set,rc=mRC(),u=MS.users||[];
+ $('#mv').innerHTML=`<fieldset><legend>Users</legend><div class="lvwrap"><table class="lv"><thead><tr><th>Name</th><th>PIN</th><th>Role</th><th>Active</th><th>Locked</th></tr></thead><tbody>${u.map(x=>`<tr onclick="MUF={...MS.users.find(y=>y.name==${esc(JSON.stringify(x.name))}),oldName:${esc(JSON.stringify(x.name))}};mSet()"><td>${esc(x.name)}</td><td>${esc(x.pin)}</td><td>${esc(x.role)}</td><td>${esc(x.active)}</td><td>${x.locked?'<b class="l">yes</b>':''}</td></tr>`).join('')}</tbody></table></div>
+ <div class="mrow" style="margin-top:6px"><button class="btn sm" onclick="MUF={name:'',pin:'',role:'user',active:'yes'};mSet()">+ Add user</button></div>
+ ${MUF?`<fieldset><legend>${MUF.oldName?'Edit user':'New user'}</legend><div class="grid"><label>Name</label><input value="${esc(MUF.name)}" oninput="MUF.name=this.value"><label>PIN (4-8 digits)</label><input inputmode="numeric" value="${esc(MUF.pin)}" oninput="MUF.pin=this.value">
+ <label>Role</label><select onchange="MUF.role=this.value"><option value="user">User (enters trips)</option><option value="admin" ${MUF.role=='admin'?'selected':''}>Admin (sees profit, approves)</option></select>
+ <label>Active</label><select onchange="MUF.active=this.value"><option value="yes">Yes</option><option value="no" ${MUF.active=='no'?'selected':''}>No (cannot log on)</option></select></div>
+ <div class="mrow" style="margin-top:6px"><button class="btn def" onclick="mUserSave()">Save user</button>${MUF.locked?`<button class="btn" onclick="MUF.unlock=1;mUserSave()">Unlock</button>`:''}<button class="btn" onclick="MUF=null;mSet()">Cancel</button></div></fieldset>`:''}</fieldset>
+ <fieldset><legend>Onida rate card (market)</legend><p>${Object.keys(rc).length} destinations · ${mSizes().length} sizes · Extra point ₹${n(s.extra??500)}</p>
+ <div class="grid"><label>Extra point ₹</label><input type="number" id="mext" value="${n(s.extra??500)}" style="max-width:120px"></div>
+ <div class="mrow" style="margin-top:6px"><button class="btn" onclick="mRcCopy()">Copy rate card from Fixed vehicle app</button><button class="btn" onclick="mRcSave()">Save extra point rate</button></div>
+ <p class="mhint">Change rates in Fixed vehicle → Settings → Rate card. Then come back and press Copy. Old entries keep the rate they were saved with.</p>
+ <div class="lvwrap" style="max-height:260px"><table class="lv"><thead><tr><th>Destination</th>${mSizes().map(z=>`<th class="num">${esc(z)}</th>`).join('')}</tr></thead><tbody>${Object.keys(rc).sort().map(d=>`<tr><td>${esc(d)}</td>${mSizes().map((z,i)=>`<td class="num">${rc[d][i]?fmt(rc[d][i]):'-'}</td>`).join('')}</tr>`).join('')}</tbody></table></div></fieldset>
+ <fieldset><legend>Server</legend><div class="grid"><label>Market server link</label><input value="${esc(MS.url||MKT_URL)}" onchange="MS.url=this.value.trim();msave()"></div></fieldset>`}
+async function mUserSave(){const r=await mapi({action:'saveUser',data:MUF});if(r&&r.ok){MUF=null;toast('User saved');await mReload()}else toast(r&&r.error?r.error:'No connection')}
+async function mRcCopy(){if(!confirm('Copy the rate card from the Fixed vehicle app on this phone to the market server?'))return;const r=await mapi({action:'settings',data:{rc:S.set.rc||RC.r,sizes:RC.sizes,extra:n($('#mext').value)||500}});if(r&&r.settings){MS.set=r.settings;msave();toast('Rate card copied ✓');mSet()}else toast(r&&r.error?r.error:'No connection')}
+async function mRcSave(){const r=await mapi({action:'settings',data:{extra:n($('#mext').value)||500}});if(r&&r.settings){MS.set=r.settings;msave();toast('Saved ✓');mSet()}else toast(r&&r.error?r.error:'No connection')}
+// ---------- Excel (admin) ----------
+async function mXlsx(f,to){toast('Making Excel…');try{await loadX()}catch(e){return toast('Need internet to make Excel')}
+ try{const wb=mBuildWB(f,to),buf=await wb.xlsx.writeBuffer();dl(`PMJ_market_${f||'start'}_to_${to||today()}.xlsx`,new Blob([buf],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}))}catch(e){toast('Excel error: '+e.message)}}
+function mBuildWB(f,to){const m=mStats2(f,to),T=m.tot,wb=new ExcelJS.Workbook(),G='FF000080',RS='₹#,##0;[Red]-₹#,##0',DF='dd-mmm-yyyy',thin={style:'thin',color:{argb:'FFB0B0B0'}},BD={top:thin,left:thin,bottom:thin,right:thin};
+ const head=r=>{r.eachCell(c=>{c.font={bold:true,color:{argb:'FFFFFFFF'}};c.fill={type:'pattern',pattern:'solid',fgColor:{argb:G}};c.alignment={vertical:'middle',horizontal:'center',wrapText:true};c.border=BD});r.height=30};
+ function table(ws,cols,rows,title){let r0=ws.lastRow?ws.lastRow.number+2:1;if(title){ws.getCell(r0,1).value=title;ws.getCell(r0,1).font={bold:true,size:13,color:{argb:G}};r0++}
+  const hr=ws.getRow(r0);cols.forEach((c,i)=>hr.getCell(i+1).value=c.h);head(hr);
+  rows.forEach((o,j)=>{const r=ws.getRow(r0+1+j);cols.forEach((c,i)=>{const cl=r.getCell(i+1);cl.value=c.v(o);if(c.f)cl.numFmt=c.f;cl.border=BD;if(j%2)cl.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFF4F4F4'}}})});
+  if(rows.length&&cols.some(c=>c.sum)){const r=ws.getRow(r0+rows.length+1);r.getCell(1).value='TOTAL';cols.forEach((c,i)=>{const cl=r.getCell(i+1);if(c.sum){const L=ws.getColumn(i+1).letter;cl.value={formula:`SUM(${L}${r0+1}:${L}${r0+rows.length})`,result:rows.reduce((t,o)=>t+(+c.v(o)||0),0)};cl.numFmt=c.f||'#,##0'}cl.font={bold:true};cl.fill={type:'pattern',pattern:'solid',fgColor:{argb:'FFE0E0F0'}}})}}
+ const sm=wb.addWorksheet('Summary',{views:[{showGridLines:false}]});sm.columns=[{width:34},{width:14},{width:14},{width:14},{width:14},{width:14}];
+ sm.mergeCells('A1:F1');sm.getCell('A1').value='PMJ Transporter — Market Vehicles Report';sm.getCell('A1').font={bold:true,size:16,color:{argb:'FFFFFFFF'}};sm.getCell('A1').fill={type:'pattern',pattern:'solid',fgColor:{argb:G}};sm.getRow(1).height=30;
+ sm.mergeCells('A2:F2');sm.getCell('A2').value=`Period: ${f?dmy(f):'Start'} to ${to?dmy(to):dmy(today())} · Made on ${dmy(today())} by ${MU.name}`;sm.getCell('A2').font={italic:true};
+ table(sm,[{h:'Item',v:r=>r[0]},{h:'Value',v:r=>r[1],f:RS}],[['Market trips',T.trips],['Billable to Onida',T.bill],['Onida rate / approved',T.rate],['Extra points',T.ex],['Labour',T.lab],['Halting',T.hal],['Paid out (cost + labour + halting)',T.out],['Profit / Loss',T.profit],['Ad-hoc pending (not counted)',T.pend],['Unpaid to owners',T.unpaid]],'Key numbers');
+ ['Market trips','Ad-hoc pending (not counted)'].forEach(k=>sm.eachRow(r=>{if(r.getCell(1).value==k)r.getCell(2).numFmt='#,##0'}));
+ table(sm,[{h:'Transporter',v:g=>g.k},{h:'Trips',v:g=>g.trips,sum:1},{h:'Cost',v:g=>g.cost,f:RS,sum:1},{h:'Billable',v:g=>g.bill,f:RS,sum:1},{h:'Profit',v:g=>g.profit,f:RS,sum:1},{h:'Unpaid',v:g=>g.unpaid,f:RS,sum:1}],m.tr,'By transporter / owner');
+ table(sm,[{h:'Destination',v:g=>g.k},{h:'Trips',v:g=>g.trips,sum:1},{h:'Cost',v:g=>g.cost,f:RS,sum:1},{h:'Billable',v:g=>g.bill,f:RS,sum:1},{h:'Profit',v:g=>g.profit,f:RS,sum:1}],m.dest,'By destination');
+ const ws=wb.addWorksheet('Market trips',{views:[{state:'frozen',ySplit:1,xSplit:2}]});
+ const C=[{h:'Date',w:12,f:DF,v:o=>xd(o.x.date)},{h:'Time',w:7,v:o=>o.x.time||''},{h:'LR No(s)',w:20,v:o=>splitLR(o.x.lr).list.join(', ')},{h:'Type',w:9,v:o=>o.c.ad?'Ad-hoc':'Regular'},{h:'Ad-hoc status',w:11,v:o=>o.c.ad?(o.x.adhocStatus||'Pending'):''},{h:'Transporter',w:18,v:o=>o.x.transporter},{h:'Vehicle',w:12,v:o=>o.x.veh||''},{h:'Size',w:16,v:o=>o.x.size||''},{h:'Destination',w:14,v:o=>o.x.dest},
+  {h:'Vehicle cost',w:12,f:RS,v:o=>o.c.cost,sum:1},{h:'Labour',w:10,f:RS,v:o=>o.c.lab,sum:1},{h:'Halting',w:10,f:RS,v:o=>o.c.hal,sum:1},{h:'Extra pts',w:8,v:o=>n(o.x.points),sum:1},{h:'Extra pts ₹',w:10,f:RS,v:o=>o.c.ex,sum:1},{h:'Onida rate / approved',w:12,f:RS,v:o=>o.c.rate,sum:1},{h:'Billable',w:12,f:RS,v:o=>o.c.bill,sum:1},{h:'Paid out',w:12,f:RS,v:o=>o.c.out,sum:1},{h:'Profit',w:12,f:RS,v:o=>o.c.pend?0:o.c.profit,sum:1},
+  {h:'Paid?',w:7,v:o=>o.x.paid=='yes'?'Paid':'Unpaid'},{h:'Approval ref',w:18,v:o=>o.x.approvalRef||''},{h:'By',w:12,v:o=>o.x.createdBy||''},{h:'Remark',w:20,v:o=>o.x.remark||''}];
+ C.forEach((c,i)=>ws.getColumn(i+1).width=c.w);table(ws,C,m.A.sort((a,b)=>a.x.date<b.x.date?-1:1));if(m.A.length)ws.autoFilter={from:{row:1,column:1},to:{row:1+m.A.length,column:C.length}};
+ return wb}
+
+// ---------- log on screen: Fixed vehicle / Market vehicle ----------
+function login(){const mk=LM=='market',names=MS.names||[];
+ $('#app').innerHTML=`<div class="win login lgn"><div class="title"><span class="t">PMJ Transporter — Log on</span></div><div style="padding:12px">
+ <div class="banner"><b>🚚 PMJ Transporter</b><span style="margin-left:auto">${langSel()}</span></div>
+ <fieldset><legend>Vehicle type</legend><div class="opt"><label class="${mk?'':'on'}"><input type="radio" class="chk" name="lm" ${mk?'':'checked'} onchange="LM='fixed';localStorage.pmjLM=LM;login()"> Fixed vehicle</label><label class="${mk?'on':''}"><input type="radio" class="chk" name="lm" ${mk?'checked':''} onchange="LM='market';localStorage.pmjLM=LM;login();mNames()"> Market vehicle</label></div></fieldset>
+ ${mk?`<fieldset><legend>Market vehicle log on</legend><div class="grid">${murl()?'':`<label>Server link</label><input id="murl" placeholder="https://script.google.com/macros/s/…/exec">`}
+ <label>User</label><select id="mu">${names.length?names.map(u=>`<option ${MS.me&&MS.me.name==u?'selected':''}>${esc(u)}</option>`).join(''):'<option value="">Loading…</option>'}</select>
+ <label>PIN</label><input id="mp" type="password" inputmode="numeric" autocomplete="off" onkeydown="if(event.key=='Enter')mLogin()"></div>
+ <div class="mrow" style="justify-content:flex-end;margin-top:10px"><button class="btn def" onclick="mLogin()">Log on</button></div></fieldset>`
+ :`<fieldset><legend>Fixed vehicle log on</legend><div class="grid"><label>${t('login')}</label><select id="r"><option value="admin">Admin</option><option value="transporter">Transporter</option></select>
+ <label>${t('pin')}</label><input id="pin" type="password" inputmode="text" autocapitalize="off" autocomplete="off" autocorrect="off" spellcheck="false" onkeydown="if(event.key=='Enter')doLogin()"></div>
+ ${S.set.url?'':'<p class="mhint">Demo PINs (no sheet linked): Admin 1111, Transporter 2222.</p>'}
+ <div class="mrow" style="justify-content:flex-end;margin-top:10px"><button class="btn def" onclick="doLogin()">${t('login')}</button></div></fieldset>`}
+ </div></div>`;if(mk&&murl()&&!names.length)mNames()}
+
 let IP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e;const b=document.createElement('button');b.className='inst';b.textContent='⬇ Install app';b.style.cssText='position:fixed;right:12px;bottom:80px;z-index:9;box-shadow:0 2px 8px #0005';b.onclick=()=>{IP.prompt();b.remove()};document.body.append(b)});
 addEventListener('appinstalled',()=>document.querySelectorAll('.inst').forEach(e=>e.remove()));
 if('serviceWorker'in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+try{const m=JSON.parse(localStorage.pmjMU||'null');if(m&&m.name&&LM=='market'){MU=m;delete localStorage.pmjU;setTimeout(()=>mLogin(m.name,m.pin),0)}}catch(e){}
 try{const u=JSON.parse(localStorage.pmjU||'null');if(u&&u.role){U=u;setTimeout(()=>doLogin(u.role,u.pin),0)}}catch(e){}
 render();
 </script></body></html>
