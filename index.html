@@ -1,6 +1,6 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>PMJ Transporter</title>
-<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#000080"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PMJ">
+<link rel="manifest" href="manifest.json"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-192.png"><meta name="theme-color" content="#000080"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="PMJ"><meta name="apple-mobile-web-app-status-bar-style" content="black"><meta name="mobile-web-app-capable" content="yes">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <style>
 :root{--toll:#2f6db5;--lab:#8a4fbf;--ext:#c98a12;--hal:#c2477a;--bg:#f3f1ec;--card:#fff;--ink:#1d2320;--mut:#6b736e;--acc:#0f5c4d;--warn:#b4412a;--ln:#dcd8cf}
@@ -192,6 +192,9 @@ nav button.on{color:#000;font-weight:bold;background:#d4d4d4;box-shadow:inset -1
 :is(.wapp,.lgn) .kpi legend{font-size:12px}
 @media (max-width:720px){:is(.wapp,.lgn) .grid>label{text-align:left}.wapp .toolbar input[type=date]{max-width:150px}}
 
+header{padding-top:calc(4px + env(safe-area-inset-top))}
+@media (max-width:720px){.wapp{padding-top:env(safe-area-inset-top)}.lgn{padding-top:env(safe-area-inset-top)}input,select,textarea{font-size:16px}}
+.overlay .dlg .dbody{font-size:14px}
 </style></head><body>
 <div id="app"></div>
 <script>
@@ -219,7 +222,7 @@ async function doLogin(r0,p0){const auto=!!r0,r=r0||$('#r').value,pin=p0||$('#pi
  if(S.set.url){let d;try{d=await(await fetch(S.set.url+'?pin='+encodeURIComponent(pin))).json()}catch(e){if(auto){render();return toast('Offline: showing data saved on phone')}U=null;return toast('Cannot reach the Google Sheet. Set the deployment access to Anyone.')}if(d.error){U=null;delete localStorage.pmjU;if(auto)render();return toast(d.error=='bad pin'?'Wrong PIN (check ADMIN_PIN / DRIVER_PIN in Apps Script)':'Server error: '+d.error)}const pt=S.trips.filter(x=>x._pend),pe=S.exps.filter(x=>x._pend);U.role=d.role;localStorage.pmjU=JSON.stringify(U);delete localStorage.pmjMU;MU=null;LM='fixed';localStorage.pmjLM='fixed';for(const k in d.settings||{}){try{S.set[k]=JSON.parse(d.settings[k])}catch(e){}}if(S.set.rc)RC.r=S.set.rc;S.trips=d.trips.map(x=>({...x,deleted:x.status=='Deleted'}));S.exps=d.exps.map(x=>({...x,deleted:x.status=='Deleted'}));pt.forEach(x=>{const i=S.trips.findIndex(y=>y.id==x.id);i<0?S.trips.push(x):S.trips[i]=x});pe.forEach(x=>{const i=S.exps.findIndex(y=>y.id==x.id);i<0?S.exps.push(x):S.exps[i]=x});save()}
  else{const p=S.set.pins||{admin:'1111',transporter:'2222'};if(p[r]!=pin){U=null;delete localStorage.pmjU;return toast('Wrong PIN')}localStorage.pmjU=JSON.stringify(U);delete localStorage.pmjMU;MU=null;LM='fixed';localStorage.pmjLM='fixed'}FM=null;tab='trips';migrate();render();if(S.trips.concat(S.exps).some(x=>x._pend))flush().then(render)}
 function render(){if(MU)return mRender();if(!U)return login();const tabs=[['trips','trips'],['exp','exp'],['dash','dash']].concat(adm()?[['set','set']]:[]);
- $('#app').innerHTML=`<header><b>PMJ · Fixed vehicle · ${adm()?'Admin':'Transporter'} <small style="opacity:.8;font-size:11px;font-weight:400">v8</small> <span id="sync" onclick="event.stopPropagation();flush().then(render)" style="font-size:12px;cursor:pointer"></span></b><span>${langSel()} <button class="s" style="color:#fff;border-color:#fff" onclick="U=null;delete localStorage.pmjU;render()">${t('out')}</button></span></header><div id="v"></div><nav>${tabs.map(x=>`<button class="${tab==x[0]?'on':''}" onclick="tab='${x[0]}';FM=null;render()">${t(x[1])}</button>`).join('')}</nav>`;
+ $('#app').innerHTML=`<header><b>PMJ · Fixed vehicle · ${adm()?'Admin':'Transporter'} <small style="opacity:.8;font-size:11px;font-weight:400">v8.1</small> <span id="sync" onclick="event.stopPropagation();flush().then(render)" style="font-size:12px;cursor:pointer"></span></b><span>${langSel()} <button class="s" style="color:#fff;border-color:#fff" onclick="U=null;delete localStorage.pmjU;render()">${t('out')}</button></span></header><div id="v"></div><nav>${tabs.map(x=>`<button class="${tab==x[0]?'on':''}" onclick="tab='${x[0]}';FM=null;render()">${t(x[1])}</button>`).join('')}</nav>`;
  ({trips:vTrips,exp:vExp,dash:vDash,set:vSet,bin:vBin})[tab]()}
 const inp=(k,lb,ty='text',ex='')=>`<div><label>${t(lb)}</label><input id="f_${k}" type="${ty}" value="${esc(FM[k]??'')}" oninput="FM.${k}=this.value;${ex}"></div>`;
 function vTrips(){if(FM)return tripForm();const L=S.trips.filter(x=>!x.deleted).filter(x=>!Q||[x.lr,x.veh,x.dest,x.driver,x.date].join(' ').toLowerCase().includes(Q)).sort((a,b)=>b.date>a.date?1:b.date<a.date?-1:n(b.start)-n(a.start));
@@ -502,7 +505,7 @@ function mRender(){const A=madm(),pend=MS.trips.filter(x=>x.status!='Deleted'&&x
  if(!tabs.some(x=>x[0]==MT))MT='new';
  $('#app').innerHTML=`<div class="win app wapp"><div class="title"><span class="t">PMJ Transporter — Market Vehicles</span><button class="btn sm" onclick="mReload()" title="Get latest data">⟳ Sync</button><button class="btn tbtn" onclick="mOut()" title="Log off">×</button></div>
  <div class="body"><div class="tabs">${tabs.map(x=>`<button class="tab ${MT==x[0]?'on':''}" onclick="MT='${x[0]}';MF=null;render()">${x[1]}</button>`).join('')}</div><div class="panel" id="mv"></div>
- <div class="status"><div class="grow">${esc(MU.name)} · ${A?'Admin':'User'}</div><div id="msync" style="cursor:pointer" onclick="mflush()"></div><div>v8</div></div></div></div>`;
+ <div class="status"><div class="grow">${esc(MU.name)} · ${A?'Admin':'User'}</div><div id="msync" style="cursor:pointer" onclick="mflush()"></div><div>v8.1</div></div></div></div>`;
  ({new:mNew,list:mList,appr:mAppr,dash:mDash2,set:mSet})[MT]();mSync()}
 // ---------- entry form ----------
 function mBlank(){return{id:uid(),date:today(),time:nowHM(),type:'regular',points:0,_lr:['']}}
@@ -640,7 +643,7 @@ function mBuildWB(f,to){const m=mStats2(f,to),T=m.tot,wb=new ExcelJS.Workbook(),
 // ---------- log on screen: Fixed vehicle / Market vehicle ----------
 function login(){const mk=LM=='market',names=MS.names||[];
  $('#app').innerHTML=`<div class="win login lgn"><div class="title"><span class="t">PMJ Transporter — Log on</span></div><div style="padding:12px">
- <div class="banner"><b>🚚 PMJ Transporter</b><span style="margin-left:auto">${langSel()}</span></div>
+ <div class="banner"><b>🚚 PMJ Transporter</b><span style="margin-left:auto">${langSel()}</span></div>${instBtn('width:100%;margin-bottom:10px;font-weight:bold;min-height:36px')}
  <fieldset><legend>Vehicle type</legend><div class="opt"><label class="${mk?'':'on'}"><input type="radio" class="chk" name="lm" ${mk?'':'checked'} onchange="LM='fixed';localStorage.pmjLM=LM;login()"> Fixed vehicle</label><label class="${mk?'on':''}"><input type="radio" class="chk" name="lm" ${mk?'checked':''} onchange="LM='market';localStorage.pmjLM=LM;login();mNames()"> Market vehicle</label></div></fieldset>
  ${mk?`<fieldset><legend>Market vehicle log on</legend><div class="grid">${murl()?'':`<label>Server link</label><input id="murl" placeholder="https://script.google.com/macros/s/…/exec">`}
  <label>User</label><select id="mu">${names.length?names.map(u=>`<option ${MS.me&&MS.me.name==u?'selected':''}>${esc(u)}</option>`).join(''):'<option value="">Loading…</option>'}</select>
@@ -651,6 +654,27 @@ function login(){const mk=LM=='market',names=MS.names||[];
  ${S.set.url?'':'<p class="mhint">Demo PINs (no sheet linked): Admin 1111, Transporter 2222.</p>'}
  <div class="mrow" style="justify-content:flex-end;margin-top:10px"><button class="btn def" onclick="doLogin()">${t('login')}</button></div></fieldset>`}
  </div></div>`;if(mk&&murl()&&!names.length)mNames()}
+
+// ---------- install app + share link (Android, iPhone, PC) ----------
+let DIP=null;const isIOS=/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+const isSA=()=>{try{return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true}catch(e){return false}};
+const appLink=()=>location.origin+location.pathname.replace(/index\.html$/,'');
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();DIP=e;document.querySelectorAll('.instBtn').forEach(b=>b.classList.remove('hidden'))});
+addEventListener('appinstalled',()=>{DIP=null;document.querySelectorAll('.instBtn').forEach(b=>b.classList.add('hidden'));toast('App installed. Open "PMJ" from the home screen.')});
+const instBtn=(st='')=>isSA()?'':`<button class="btn instBtn" style="${st}" onclick="doInstall()">⬇ Install app on this device</button>`;
+function winMsg(title,text){const d=document.createElement('div');d.className='overlay';d.innerHTML=`<div class="win dlg"><div class="title"><span class="t">${esc(title)}</span><button class="btn tbtn" onclick="this.closest('.overlay').remove()">×</button></div><div class="dbody" style="white-space:pre-line">${esc(text)}</div><div class="dbtns"><button class="btn def" onclick="this.closest('.overlay').remove()">OK</button></div></div>`;document.body.append(d)}
+async function doInstall(){if(DIP){try{DIP.prompt();await DIP.userChoice}catch(e){}DIP=null;return}
+ if(isIOS)return winMsg('Install on iPhone / iPad','1. Open this link in Safari (not Chrome).\n2. Tap the Share button (square with arrow).\n3. Tap "Add to Home Screen".\n4. Tap "Add".\n\nNOTE: After install, open the app from the home screen and log on one time.');
+ winMsg('Install app','Android (Chrome):\n1. Tap the menu (3 dots) at the top right.\n2. Tap "Install app" or "Add to Home screen".\n\nPC (Chrome / Edge):\n1. Click the install icon at the right side of the address bar.\n2. Click "Install".')}
+const shareText=()=>`PMJ Transporter app:\n${appLink()}\n\nAndroid: open in Chrome > menu > Install app.\niPhone: open in Safari > Share > Add to Home Screen.\nLog on with your name and PIN.`;
+async function shareApp(){if(navigator.share){try{await navigator.share({title:'PMJ Transporter',text:shareText()});return}catch(e){if(e&&e.name=='AbortError')return}}waApp()}
+function waApp(){open('https://wa.me/?text='+encodeURIComponent(shareText()),'_blank')}
+async function copyApp(){try{await navigator.clipboard.writeText(appLink());toast('Link copied ✓')}catch(e){prompt('Copy this link:',appLink())}}
+const shareBox=()=>`<fieldset><legend>App link and install</legend><div class="sunken" style="padding:6px;word-break:break-all;background:#fff"><b>App link: </b><a href="${esc(appLink())}" target="_blank">${esc(appLink())}</a></div>
+ <div class="mrow" style="margin-top:6px"><button class="btn sm" onclick="copyApp()">📋 Copy link</button><button class="btn sm" onclick="shareApp()">📤 Share</button><button class="btn sm" onclick="waApp()">WhatsApp</button>${instBtn('')}</div>
+ <p class="mhint">Send this link to users. Android: open in Chrome. iPhone: open in Safari. Same link for Fixed vehicle and Market vehicle.</p></fieldset>`;
+const _vsA=vSet;vSet=function(){_vsA();$('#v').insertAdjacentHTML('afterbegin',`<div class="card lgn" style="padding:6px">${shareBox()}</div>`)};
+const _mSetA=mSet;mSet=function(){_mSetA();$('#mv').insertAdjacentHTML('afterbegin',shareBox())};
 
 let IP=null;addEventListener('beforeinstallprompt',e=>{e.preventDefault();IP=e;const b=document.createElement('button');b.className='inst';b.textContent='⬇ Install app';b.style.cssText='position:fixed;right:12px;bottom:80px;z-index:9;box-shadow:0 2px 8px #0005';b.onclick=()=>{IP.prompt();b.remove()};document.body.append(b)});
 addEventListener('appinstalled',()=>document.querySelectorAll('.inst').forEach(e=>e.remove()));
